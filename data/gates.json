@@ -1,0 +1,24 @@
+{
+ "witness": "v0.6",
+ "total": 65,
+ "killed": 65,
+ "clean": true,
+ "files": {
+  "src/claims.mjs": {
+   "total": 62,
+   "killed": 62,
+   "ignored": 0,
+   "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard"
+ }
+}

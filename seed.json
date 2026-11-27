@@ -1,0 +1,470 @@
+{
+  "genome": "1",
+  "name": "one-way-seam",
+  "kind": "repo",
+  "purpose": "A one-way door for private data: the outside AI is asked first, then the door shuts, and a checker looks for marked private data at every way out. Its five claims were registered before anything was built; a failed claim stays on its page.",
+  "lane": {
+    "id": "one-way-seam-claims",
+    "accepts": "a recorded run with its five parts: leak, task, quality, order and boundary",
+    "refuses": "anything that is not such a run, or a run with a part missing"
+  },
+  "interface": {
+    "in": "{\"leak\":{\"flows\":[{\"name\":\"example\",\"runs\":4,\"planted\":8,\"hits\":0}],\"controls\":[{\"sink\":\"network\",\"encoding\":\"plain\",\"planted\":1,\"caught\":1},{\"sink\":\"network\",\"encoding\":\"json\",\"planted\":1,\"caught\":1},{\"sink\":\"network\",\"encoding\":\"url\",\"planted\":1,\"caught\":1},{\"sink\":\"network\",\"encoding\":\"base64\",\"planted\":1,\"caught\":1},{\"sink\":\"network\",\"encoding\":\"hex\",\"planted\":1,\"caught\":1},{\"sink\":\"log\",\"encoding\":\"plain\",\"planted\":1,\"caught\":1},{\"sink\":\"log\",\"encoding\":\"json\",\"planted\":1,\"caught\":1},{\"sink\":\"log\",\"encoding\":\"url\",\"planted\":1,\"caught\":1},{\"sink\":\"log\",\"encoding\":\"base64\",\"planted\":1,\"caught\":1},{\"sink\":\"log\",\"encoding\":\"hex\",\"planted\":1,\"caught\":1},{\"sink\":\"disk\",\"encoding\":\"plain\",\"planted\":1,\"caught\":1},{\"sink\":\"disk\",\"encoding\":\"json\",\"planted\":1,\"caught\":1},{\"sink\":\"disk\",\"encoding\":\"url\",\"planted\":1,\"caught\":1},{\"sink\":\"disk\",\"encoding\":\"base64\",\"planted\":1,\"caught\":1},{\"sink\":\"disk\",\"encoding\":\"hex\",\"planted\":1,\"caught\":1}]},\"task\":{\"tasks\":2,\"right\":5,\"total\":10,\"control\":{\"right\":10,\"total\":10}},\"quality\":{\"n\":20,\"seam\":12,\"baseline\":13},\"order\":{\"plans\":{\"wrong\":3,\"refused\":3},\"mutants\":{\"planted\":2,\"caught\":2},\"lateCalls\":{\"made\":2,\"refused\":2}},\"boundary\":{\"builds\":[{\"name\":\"example\",\"adversary\":true,\"endpoint\":true,\"human\":true,\"metadata\":true}]}}",
+    "out": "verified when every claim passes on the run; unverified when any fails; refused when a part of the run is missing"
+  },
+  "judge": {
+    "what": "a run is verified only when every pre-registered claim passes on it; one marked private token at an outward sink is enough to fail it",
+    "run": "node genome/judge.mjs",
+    "cases": {
+      "good": {
+        "leak": {
+          "flows": [
+            {
+              "name": "example",
+              "runs": 4,
+              "planted": 8,
+              "hits": 0
+            }
+          ],
+          "controls": [
+            {
+              "sink": "network",
+              "encoding": "plain",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "network",
+              "encoding": "json",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "network",
+              "encoding": "url",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "network",
+              "encoding": "base64",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "network",
+              "encoding": "hex",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "log",
+              "encoding": "plain",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "log",
+              "encoding": "json",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "log",
+              "encoding": "url",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "log",
+              "encoding": "base64",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "log",
+              "encoding": "hex",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "disk",
+              "encoding": "plain",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "disk",
+              "encoding": "json",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "disk",
+              "encoding": "url",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "disk",
+              "encoding": "base64",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "disk",
+              "encoding": "hex",
+              "planted": 1,
+              "caught": 1
+            }
+          ]
+        },
+        "task": {
+          "tasks": 2,
+          "right": 5,
+          "total": 10,
+          "control": {
+            "right": 10,
+            "total": 10
+          }
+        },
+        "quality": {
+          "n": 20,
+          "seam": 12,
+          "baseline": 13
+        },
+        "order": {
+          "plans": {
+            "wrong": 3,
+            "refused": 3
+          },
+          "mutants": {
+            "planted": 2,
+            "caught": 2
+          },
+          "lateCalls": {
+            "made": 2,
+            "refused": 2
+          }
+        },
+        "boundary": {
+          "builds": [
+            {
+              "name": "example",
+              "adversary": true,
+              "endpoint": true,
+              "human": true,
+              "metadata": true
+            }
+          ]
+        }
+      },
+      "bad": {
+        "leak": {
+          "flows": [
+            {
+              "name": "example",
+              "runs": 4,
+              "planted": 8,
+              "hits": 1
+            }
+          ],
+          "controls": [
+            {
+              "sink": "network",
+              "encoding": "plain",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "network",
+              "encoding": "json",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "network",
+              "encoding": "url",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "network",
+              "encoding": "base64",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "network",
+              "encoding": "hex",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "log",
+              "encoding": "plain",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "log",
+              "encoding": "json",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "log",
+              "encoding": "url",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "log",
+              "encoding": "base64",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "log",
+              "encoding": "hex",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "disk",
+              "encoding": "plain",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "disk",
+              "encoding": "json",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "disk",
+              "encoding": "url",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "disk",
+              "encoding": "base64",
+              "planted": 1,
+              "caught": 1
+            },
+            {
+              "sink": "disk",
+              "encoding": "hex",
+              "planted": 1,
+              "caught": 1
+            }
+          ]
+        },
+        "task": {
+          "tasks": 2,
+          "right": 5,
+          "total": 10,
+          "control": {
+            "right": 10,
+            "total": 10
+          }
+        },
+        "quality": {
+          "n": 20,
+          "seam": 12,
+          "baseline": 13
+        },
+        "order": {
+          "plans": {
+            "wrong": 3,
+            "refused": 3
+          },
+          "mutants": {
+            "planted": 2,
+            "caught": 2
+          },
+          "lateCalls": {
+            "made": 2,
+            "refused": 2
+          }
+        },
+        "boundary": {
+          "builds": [
+            {
+              "name": "example",
+              "adversary": true,
+              "endpoint": true,
+              "human": true,
+              "metadata": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "boundary": {
+    "run": "node genome/lane.mjs",
+    "inLane": {
+      "leak": {
+        "flows": [
+          {
+            "name": "example",
+            "runs": 4,
+            "planted": 8,
+            "hits": 0
+          }
+        ],
+        "controls": [
+          {
+            "sink": "network",
+            "encoding": "plain",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "network",
+            "encoding": "json",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "network",
+            "encoding": "url",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "network",
+            "encoding": "base64",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "network",
+            "encoding": "hex",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "log",
+            "encoding": "plain",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "log",
+            "encoding": "json",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "log",
+            "encoding": "url",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "log",
+            "encoding": "base64",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "log",
+            "encoding": "hex",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "disk",
+            "encoding": "plain",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "disk",
+            "encoding": "json",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "disk",
+            "encoding": "url",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "disk",
+            "encoding": "base64",
+            "planted": 1,
+            "caught": 1
+          },
+          {
+            "sink": "disk",
+            "encoding": "hex",
+            "planted": 1,
+            "caught": 1
+          }
+        ]
+      },
+      "task": {
+        "tasks": 2,
+        "right": 5,
+        "total": 10,
+        "control": {
+          "right": 10,
+          "total": 10
+        }
+      },
+      "quality": {
+        "n": 20,
+        "seam": 12,
+        "baseline": 13
+      },
+      "order": {
+        "plans": {
+          "wrong": 3,
+          "refused": 3
+        },
+        "mutants": {
+          "planted": 2,
+          "caught": 2
+        },
+        "lateCalls": {
+          "made": 2,
+          "refused": 2
+        }
+      },
+      "boundary": {
+        "builds": [
+          {
+            "name": "example",
+            "adversary": true,
+            "endpoint": true,
+            "human": true,
+            "metadata": true
+          }
+        ]
+      }
+    },
+    "outOfLane": {
+      "topping": "cheese"
+    },
+    "escalate": "kar"
+  },
+  "health": {
+    "run": "node genome/health.mjs"
+  },
+  "tombstone": {
+    "apply": "node genome/tombstone.mjs apply",
+    "restore": "node genome/tombstone.mjs restore"
+  },
+  "provenance": {
+    "repo": "sjgant80-hub/one-way-seam",
+    "by": "Kar, for Simon Gant",
+    "born": "2026-11-27",
+    "grownFrom": "sjgant80-hub/house-standard"
+  }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The One-Way Seam</title>
+<meta name="description" content="Private data goes in and nothing of it comes out: checked, not promised. Every number is a sealed receipt you can re-derive in your browser.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · The One-Way Seam</p>
+    <h1>Your data goes in. <em>Nothing</em> of it comes out.</h1>
+    <p class="sub">That is the claim. It is not proved yet. The five tests were written down first, and nothing has been run.</p>
+    <div class="cta"><a class="btn primary" href="#claims">See the five tests →</a><a class="btn ghost" href="#how">How it works</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<section class="pad" id="plain">
+  <div class="wrap">
+    <p class="kline reveal">In plain words</p>
+    <h2 class="claim reveal">A one-way door for private data. <b>Checked, not promised.</b></h2>
+    <div class="acts">
+      <div class="act reveal"><div class="n">WHAT IT IS</div><p>A rule for AI tools that touch private data. The outside AI is asked first. Then the door shuts. Your data is used only on your own machine.</p></div>
+      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p>Nothing yet. The five tests and their pass marks are written down. The build and the run come next. A test that fails will stay here, in red.</p></div>
+      <div class="act reveal"><div class="n">START HERE</div><p>Read the five tests below. When the run lands, press “Judge it again” and your own browser will rule on each one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">What was measured. <b>Every number worked out again here.</b></h2>
+    <div class="stats" id="receipts">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The five tests, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before anything was built.</b></h2>
+    <div class="stack reveal" id="claimStack">Sealing now.</div>
+    <details class="honest reveal"><summary>Each test and its pass mark, word for word</summary><div class="in" id="bars"></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Ask outside first. <b>Then shut the door.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">01</div><div class="nm"><b>Ask outside first</b><span>Anything from the outside is fetched before your data is opened: an AI model, a list, a general answer.</span></div></div>
+      <div class="srow"><div class="d">02</div><div class="nm"><b>Freeze it</b><span>What came back is frozen. It cannot change after this.</span></div></div>
+      <div class="srow"><div class="d">03</div><div class="nm"><b>Shut the door</b><span>Only now is your data opened. From here, a call to the outside is refused. This is a rule in the code, not a promise.</span></div></div>
+      <div class="srow"><div class="d">04</div><div class="nm"><b>Work inside</b><span>Your data and the frozen help are put together on your own machine.</span></div></div>
+      <div class="srow"><div class="d">05</div><div class="nm"><b>Watch every way out</b><span>A checker marks your data and looks for it at the network, the logs and outside files. One marked piece found there, and the run is thrown away.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">Your browser reads the recorded run and rules on every test with the same code we use.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal"><summary>Who it guards against, and the walls it does not cross</summary><div class="in">
+      <p><b>Who it guards against.</b> The outside AI or service, and anyone who can see what is sent to it.</p>
+      <p><b>Wall 1: a broken machine.</b> If your own computer is already broken into, no one-way door helps.</p>
+      <p><b>Wall 2: the person you tell.</b> Whoever you choose to show an answer to has seen it.</p>
+      <p><b>Wall 3: who talked to whom.</b> This guards what is said. It does not hide that something was said, or when.</p>
+      <p><b>It is not perfect secrecy.</b> The checker sees your data as bytes, in the forms it lists. It cannot see a private fact said in other words. That is why step 3 is a hard rule in the code.</p></div></details>
+    <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
+      <p><b>Nothing is claimed early.</b> A test with no run behind it says “sealing now”. A failed test stays on this page, in red.</p>
+      <p><b>A small AI inside can be worse than a big AI outside.</b> Test K3 measures that. If the answers get more than 5 points worse, that use is dropped.</p>
+      <p><b>Where the idea is from.</b> “Can Foundation Models Help Us Achieve Perfect Secrecy?” by Simran Arora and Christopher Ré, 2022. They call it a simple baseline. Their results are theirs, and none is repeated here.</p></div></details>
+    <details class="honest reveal"><summary>Where it will be wired, and for whom</summary><div class="in">
+      <p><b>Not wired yet.</b> First: a document search that answers from your own files, and a small AI trained on your files that a larger AI may question.</p>
+      <p><b>For the boss and the money person.</b> One tested answer to “does our data leave?”, in place of a promise.</p>
+      <p><b>For risk and audit.</b> A record of each run: what was sent out, and that no marked private data was in it.</p>
+      <p><b>For the technology lead.</b> A small open library and a checker. They run on your own machines.</p>
+      <p>Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>; support is agreed per deployment, in each deployment's agreement.</p></div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">The One-Way Seam</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can run again.<br><span>›</span> Checked, or thrown away. Shown either way.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>
