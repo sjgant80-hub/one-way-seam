@@ -69,6 +69,10 @@ is wired or run, and before the seal.
 - **K1, what the checker reads.** One layer of each of the five forms. Not bytes encoded twice, compressed or
   encrypted, and not a fact said in other words. This was already a stated limit; it is said again because it is now
   a fact about real code (`src/trace.mjs`).
+- **K2, the onlooker.** The classifier is fixed in code (`src/probe.mjs`) before any run. For each run in turn it
+  learns from every other run which words go with which task, then names the task whose words this run's queries are
+  most like (the cosine of two word counts, compared exactly in whole numbers). On a tie it names the first task in
+  alphabetical order. It is a simple onlooker, and a cleverer one could see more: K2 is a claim about this onlooker.
 - **K4, "order-reversing changes".** Counted as every change the mutation gate makes to the door's code
   (`src/seam.mjs`). Each one must be caught by the door's tests. That is a wider set than the order-reversing changes
   alone, so it is the harder count.

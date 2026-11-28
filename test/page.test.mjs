@@ -35,7 +35,7 @@ test('the README states the gate record\'s own numbers, and says nothing is meas
   const g = JSON.parse(read('data/gates.json')), readme = read('README.md'), published = JSON.parse(read('data/published.json'));
   assert.equal(g.clean, true);
   assert.ok(readme.includes(`| **${g.killed} / ${g.total}** | planted bugs caught`), 'the README gate line is not the record\'s');
-  assert.deepEqual(Object.keys(g.files).sort(), ['genome/cell.mjs', 'src/claims.mjs', 'src/seam.mjs', 'src/trace.mjs']);
+  assert.deepEqual(Object.keys(g.files).sort(), ['genome/cell.mjs', 'src/claims.mjs', 'src/probe.mjs', 'src/seam.mjs', 'src/trace.mjs']);
   if (published.run !== true) { assert.ok(readme.includes('nothing is measured yet')); assert.ok(html.includes('The five tests have not been run.')); }
 });
 

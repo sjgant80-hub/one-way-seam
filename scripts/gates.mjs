@@ -9,6 +9,7 @@ export const GATED = [
   ['src/claims.mjs', ['test/claims.test.mjs']],
   ['src/seam.mjs', ['test/seam.test.mjs']],
   ['src/trace.mjs', ['test/trace.test.mjs']],
+  ['src/probe.mjs', ['test/probe.test.mjs']],
   ['genome/cell.mjs', ['test/page.test.mjs']],
 ];
 export const NOTHING_TO_MUTATE = {
