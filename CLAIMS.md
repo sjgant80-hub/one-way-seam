@@ -76,6 +76,17 @@ is wired or run, and before the seal.
 - **K4, "order-reversing changes".** Counted as every change the mutation gate makes to the door's code
   (`src/seam.mjs`). Each one must be caught by the door's tests. That is a wider set than the order-reversing changes
   alone, so it is the harder count.
+- **K4, the plans (note added 28 November 2026, before any run).** Every plan of a fixed family (`bench/order.mjs`):
+  one public and one private source; two or three steps, each on either side, reading any non-empty set of the
+  names that exist before it and writing one new name; and every set of written names leaving. 20,496 plans. A plan
+  is wrong by an oracle written apart from the door: a public step after a private one, a public step that reads
+  anything private (a private source, or anything written after reading one, or on the private side), or anything
+  private named as leaving. 19,576 are wrong. The count is wrong plans refused; the right plans the door lets through
+  are reported beside it, not counted toward the bar.
+- **K4, the late calls (note added 28 November 2026, before any run).** Six ways a step might reach the public side
+  after the freeze: a kept tool called once; called again after a refusal; through call and apply; bound to new
+  arguments; handed over inside the data a public step wrote; three calls at once, each on its own. A call counts as
+  refused only if the door refused it and the real public call was never made.
 - **K4, where the door stands.** The door refuses every call made through it after the freeze. Code that reaches the
   network some other way is outside the door. The checker, and the machine's own firewall, are what stand there.
 
