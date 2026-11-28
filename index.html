@@ -171,8 +171,8 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · The One-Way Seam</p>
     <h1>Your data goes in. <em>Nothing</em> of it comes out.</h1>
-    <p class="sub">That is the claim. It is not proved yet. The five tests were written down first, and nothing has been run.</p>
-    <div class="cta"><a class="btn primary" href="#claims">See the five tests →</a><a class="btn ghost" href="#how">How it works</a></div>
+    <p class="sub">That is the claim. It is not proved yet. The door and its checker are built, and you can try both below. The five tests have not been run.</p>
+    <div class="cta"><a class="btn primary" href="#glass">Try the door →</a><a class="btn ghost" href="#claims">See the five tests</a></div>
   </div>
   <p class="facet" id="facet" aria-live="polite">Sealing now · the gold faces are its five tests</p>
 </header>
@@ -183,8 +183,8 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
     <h2 class="claim reveal">A one-way door for private data. <b>Checked, not promised.</b></h2>
     <div class="acts">
       <div class="act reveal"><div class="n">WHAT IT IS</div><p>A rule for AI tools that touch private data. The outside AI is asked first. Then the door shuts. Your data is used only on your own machine.</p></div>
-      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p>Nothing yet. The five tests and their pass marks are written down. The build and the run come next. A test that fails will stay here, in red.</p></div>
-      <div class="act reveal"><div class="n">START HERE</div><p>Read the five tests below. When the run lands, press “Judge it again” and your own browser will rule on each one.</p></div>
+      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p>Nothing yet. The door and its checker are built and tested. The five tests on real work have not been run. A test that fails will stay here, in red.</p></div>
+      <div class="act reveal"><div class="n">START HERE</div><p>Try the door and the checker below: they run on your device. Then read the five tests. When the run lands, your own browser will rule on each one.</p></div>
     </div>
   </div>
 </section>
@@ -223,20 +223,23 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
 <section class="pad proof" id="glass">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
-    <p class="sub2 reveal">Your browser reads the recorded run and rules on every test with the same code we use.</p>
-    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <p class="sub2 reveal">Try the door and its checker here. The same code runs in your browser. Nothing you type leaves this page.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Try the door</h3><p class="hint">A small job in three steps: ask an outside AI a general question, shut the door, then use your private text. Here the outside AI is a stand-in that runs on this device.</p><label for="privText">Your private text</label><textarea id="privText" spellcheck="false">The meeting with Dr Okafor is at noon on the 14th.</textarea><div class="row" style="margin-top:14px"><button id="doorRight" class="btn primary" type="button">The right order</button><button id="doorLate" class="btn ghost" type="button">Ask outside too late</button><button id="doorKept" class="btn ghost" type="button">Try to send it out</button></div><p class="out" id="doorOut" aria-live="polite">Press a button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Try the checker</h3><p class="hint">The checker looks for your private text in what was sent out. Pick what gets sent, or type your own.</p><div class="row"><button id="sentClean" class="btn ghost" type="button">Nothing private</button><button id="sentPlain" class="btn ghost" type="button">Copied as it is</button><button id="sentBase64" class="btn ghost" type="button">Hidden as base64</button><button id="sentHex" class="btn ghost" type="button">Hidden as hex</button><button id="sentReworded" class="btn ghost" type="button">Said in other words</button></div><label for="sentText" style="margin-top:14px">What was sent out</label><textarea id="sentText" spellcheck="false">The notes are ready. Nothing else to report.</textarea><div class="row" style="margin-top:14px"><button id="checkSent" class="btn primary" type="button">Check what was sent</button></div><p class="out" id="checkOut" aria-live="polite">Press a button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><p class="hint">When the five tests have been run, your browser reads the record and rules on each one with the same code we use.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
     <details class="honest reveal"><summary>Who it guards against, and the walls it does not cross</summary><div class="in">
       <p><b>Who it guards against.</b> The outside AI or service, and anyone who can see what is sent to it.</p>
       <p><b>Wall 1: a broken machine.</b> If your own computer is already broken into, no one-way door helps.</p>
       <p><b>Wall 2: the person you tell.</b> Whoever you choose to show an answer to has seen it.</p>
       <p><b>Wall 3: who talked to whom.</b> This guards what is said. It does not hide that something was said, or when.</p>
-      <p><b>It is not perfect secrecy.</b> The checker sees your data as bytes, in the forms it lists. It cannot see a private fact said in other words. That is why step 3 is a hard rule in the code.</p></div></details>
+      <p><b>It is not perfect secrecy.</b> The checker sees your data as bytes, in five forms: as it is, inside JSON, inside a web address, as base64 and as hex. It cannot see a private fact said in other words, or bytes that were scrambled or packed first. That is why step 3 is a hard rule in the code.</p>
+      <p><b>The door guards what goes through it.</b> Code that reaches the network some other way is not stopped by the door. The checker, and your own firewall, stand there.</p></div></details>
     <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
       <p><b>Nothing is claimed early.</b> A test with no run behind it says “sealing now”. A failed test stays on this page, in red.</p>
       <p><b>A small AI inside can be worse than a big AI outside.</b> Test K3 measures that. If the answers get more than 5 points worse, that use is dropped.</p>
       <p><b>Where the idea is from.</b> “Can Foundation Models Help Us Achieve Perfect Secrecy?” by Simran Arora and Christopher Ré, 2022. They call it a simple baseline. Their results are theirs, and none is repeated here.</p></div></details>
     <details class="honest reveal"><summary>Where it will be wired, and for whom</summary><div class="in">
-      <p><b>Not wired yet.</b> First: a document search that answers from your own files, and a small AI trained on your files that a larger AI may question.</p>
+      <p><b>Built, not wired yet.</b> The door and the checker are a small library with its tests. First: a document search that answers from your own files, and a small AI trained on your files that a larger AI may question.</p>
       <p><b>For the boss and the money person.</b> One tested answer to “does our data leave?”, in place of a promise.</p>
       <p><b>For risk and audit.</b> A record of each run: what was sent out, and that no marked private data was in it.</p>
       <p><b>For the technology lead.</b> A small open library and a checker. They run on your own machines.</p>
@@ -626,6 +629,231 @@ function receipts(run) {
 return { SINKS, ENCODINGS, MIN_RUN, BARS, WALLS, critical, CLAIMS, verdicts, receipts };
 })();
 
+// src/seam.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SEAM = (() => {
+// seam.mjs — the valve. The public side is asked first and what it returns is frozen; private data is opened only
+// after that; nothing made from private data goes back to the public side or out of the silo.
+//
+//   check(plan)          → { ok, faults: [{ step, why }] }     a plan is read, and refused, before any of it runs
+//   next(phase, event)   → { phase, ok, why }                  the one-way machine: public → frozen → private
+//   valve()              → { gate, ask, freeze, open, phase, record }   the same machine, standing in front of real calls
+//   run(plan, parts)     → { leaves, values, record }          the one way a checked plan is carried out
+//
+// A plan:  { sources: { name: 'public' | 'private' },
+//            steps:   [{ name, side: 'public' | 'private', reads: [names], writes: [names] }],
+//            leaves:  [names] }            what is to leave the silo (to the network, a log, a file outside)
+//
+// What makes it one-way is the shape of run(), not a check that could be skipped:
+//   1 every public step runs, and only then is the public side frozen;
+//   2 what leaves the silo is copied out at that moment, before any private source has been opened;
+//   3 private sources are loaded only after that, and only private steps ever receive them.
+// A call to the public side made through the valve after the freeze throws, and is written in the record.
+// check() and next() never throw on any input. The valve throws a SeamError for a refused step, and run() rejects
+// with one for a refused plan.
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const named = (x) => typeof x === 'string' && x.trim() !== '';
+const names = (x) => Array.isArray(x) && x.every(named);
+const own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k);
+
+const SIDES = ['public', 'private'];
+const PHASES = ['public', 'frozen', 'private'];
+const MOVES = { public: { ask: 'public', freeze: 'frozen' }, frozen: { open: 'private' }, private: { open: 'private' } };
+const WHY = {
+  ask: 'the public side is frozen: it may not be asked again',
+  freeze: 'the public side is already frozen',
+  open: 'private data may not be opened before the public side is frozen',
+};
+
+class SeamError extends Error {
+  constructor(why, faults, record) { super(why); this.name = 'SeamError'; this.faults = faults || []; this.record = record || []; }
+}
+
+function check(plan) {
+  const steps = get(plan, 'steps'), sources = get(plan, 'sources'), leaves = get(plan, 'leaves'), faults = [];
+  if (!Array.isArray(steps) || steps.length === 0) return { ok: false, faults: [{ step: null, why: 'the plan has no steps' }] };
+  const side = new Map();                         // every name the plan knows, and the side it belongs to
+  for (const k of Object.keys(Object(sources))) {
+    if (SIDES.includes(get(sources, k))) side.set(k, sources[k]); else faults.push({ step: null, why: `source ${k} is on no side` });
+  }
+  let opened = false;                             // has a private step run yet?
+  steps.forEach((s, i) => {
+    const name = get(s, 'name'), on = get(s, 'side'), reads = get(s, 'reads'), writes = get(s, 'writes');
+    if (!named(name) || !SIDES.includes(on) || !names(reads) || !names(writes)) { faults.push({ step: i, why: 'the step is not well formed' }); return; }
+    if (on === 'private') opened = true;
+    else if (opened) faults.push({ step: i, why: `${name} asks the public side after private data came in` });
+    for (const r of reads) {
+      if (!side.has(r)) faults.push({ step: i, why: `${name} reads ${r}, which nothing before it provides` });
+      else if (on === 'public' && side.get(r) === 'private') faults.push({ step: i, why: `${name} would hand private ${r} to the public side` });
+    }
+    for (const w of writes) {
+      if (side.has(w)) faults.push({ step: i, why: `${name} writes ${w}, which already exists` }); else side.set(w, on);
+    }
+  });
+  if (leaves !== undefined && !names(leaves)) faults.push({ step: null, why: 'what leaves the silo is not a list of names' });
+  else for (const l of leaves || []) {
+    if (!side.has(l)) faults.push({ step: null, why: `${l} is to leave the silo, and nothing provides it` });
+    else if (side.get(l) === 'private') faults.push({ step: null, why: `private ${l} would leave the silo` });
+  }
+  return { ok: faults.length === 0, faults };
+}
+
+function next(phase, event) {
+  const from = own(MOVES, phase) ? MOVES[phase] : null;
+  if (from && own(from, event)) return { phase: from[event], ok: true, why: '' };
+  return { phase, ok: false, why: !from ? 'the seam is in no known state' : own(WHY, event) ? WHY[event] : 'the seam knows no such step' };
+}
+
+function valve() {
+  let phase = 'public';
+  const record = [];
+  const go = (event, what) => {
+    const r = next(phase, event);
+    phase = r.phase;
+    record.push({ event, what: typeof what === 'string' ? what : '', ok: r.ok, why: r.why });
+    if (!r.ok) throw new SeamError(r.why, [], record.map((x) => ({ ...x })));
+  };
+  const gate = (what, call) => (...args) => { go('ask', what); return call(...args); };
+  return {
+    gate,                                                     // wrap a call to the public side: every use is checked
+    ask: (what, call) => gate(what, call)(),
+    freeze: () => go('freeze', ''),
+    open: (what, load) => { go('open', what); return load(); },
+    phase: () => phase,
+    record: () => record.map((x) => ({ ...x })),
+  };
+}
+
+async function run(plan, parts) {
+  const c = check(plan);
+  if (!c.ok) throw new SeamError(`the plan is refused: ${c.faults.map((f) => f.why).join('; ')}`, c.faults);
+  const steps = Object(get(parts, 'steps')), given = get(parts, 'public'), outside = Object(get(parts, 'outside')), load = get(parts, 'load');
+  const missing = plan.steps.filter((s) => !own(steps, s.name) || typeof steps[s.name] !== 'function').map((s) => s.name);
+  if (missing.length) throw new SeamError(`the plan is refused: no code for ${missing.join(', ')}`);
+  if (typeof load !== 'function') throw new SeamError('the plan is refused: nothing was given to open the silo with');
+  const v = valve(), have = new Map();
+  // the public side's tools: each one checked by the valve at every use, whoever holds it and whenever
+  const tools = Object.fromEntries(Object.keys(outside).filter((k) => typeof outside[k] === 'function').map((k) => [k, v.gate(k, outside[k])]));
+  for (const k of Object.keys(Object(plan.sources))) if (plan.sources[k] === 'public') have.set(k, get(given, k));
+  const pick = (ns) => Object.fromEntries(ns.map((n) => [n, have.get(n)]));
+  const put = (s, out) => { for (const w of s.writes) have.set(w, get(out, w)); };
+  for (const s of plan.steps) if (s.side === 'public') put(s, await steps[s.name](pick(s.reads), tools));
+  v.freeze();
+  // what leaves is copied out here, while no private source has yet been opened
+  const leaves = JSON.parse(JSON.stringify(pick(plan.leaves || [])));
+  for (const s of plan.steps) {
+    if (s.side !== 'private') continue;
+    for (const r of s.reads) if (!have.has(r)) have.set(r, await v.open(r, () => load(r)));
+    put(s, await steps[s.name](pick(s.reads)));
+  }
+  return { leaves, values: Object.fromEntries(have), record: v.record() };
+}
+return { SIDES, PHASES, SeamError, check, next, valve, run };
+})();
+
+// src/trace.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const TRACE = (() => {
+// trace.mjs — the tracer. Did private bytes reach an outward sink (the network, a log, a file outside the silo)?
+//
+//   bytes(text)        → the text's UTF-8 bytes, one character (0 to 255) for each byte
+//   views(text)        → { plain, json, url, base64, hex }: the text as sent, and with each encoding undone
+//   registry(parts)    → { tokens, refused, windows }    what counts as private, from
+//                          parts.tokens   marked tokens planted in the private data (each 12 bytes or more)
+//                          parts.private  the private texts themselves
+//                          parts.public   what the same flow sends with an EMPTY silo, and its own fixed text:
+//                                         bytes that go out when there is nothing private cannot be private
+//   scan(sinks, reg)   → { clean, hits: [{ sink, at, kind, form, what | length }], tokens, runs }
+//                          sinks: { network: [texts], log: [texts], disk: [texts] }
+//
+// A hit is a planted token, or a run of 12 or more private bytes in a row, found in any of the five forms.
+// A run hit gives its length and never the bytes: the tracer's own report must be safe to send.
+// What it cannot see: private facts said in other words, and bytes that were encrypted, compressed, or encoded
+// twice. It is a tripwire under the valve, not the wall. Pure and total: nothing here throws on any input.
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const str = (x) => (typeof x === 'string' ? x : '');
+const list = (x) => (Array.isArray(x) ? x : []);
+
+const SINKS = ['network', 'log', 'disk'];
+const FORMS = ['plain', 'json', 'url', 'base64', 'hex'];
+const MIN_RUN = 12;
+
+function bytes(text) {
+  let out = '';
+  for (const b of new TextEncoder().encode(str(text))) out += String.fromCharCode(b);
+  return out;
+}
+
+const ESC = { '"': '"', '\\': '\\', '/': '/', b: '\b', f: '\f', n: '\n', r: '\r', t: '\t' };
+// JSON: \uXXXX (several in a row are read together, so a pair makes one character) and the short escapes
+const unjson = (b) => b.replace(/((?:\\u[0-9a-fA-F]{4})+)|\\(["\\/bfnrt])/g, (m, us, ch) => (us ? bytes(us.split('\\u').map((h) => (h ? String.fromCharCode(parseInt(h, 16)) : '')).join('')) : ESC[ch]));
+const unurl = (b) => b.replace(/%([0-9a-fA-F]{2})|\+/g, (m, h) => (h ? String.fromCharCode(parseInt(h, 16)) : ' '));
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const unbase64 = (run) => {
+  let out = '', acc = 0, bits = 0;
+  for (const ch of run) {
+    acc = (acc << 6) | B64.indexOf(ch); bits += 6;
+    if (bits >= 8) { bits -= 8; out += String.fromCharCode((acc >> bits) & 255); }
+  }
+  return out;
+};
+const unhex = (run) => run.replace(/../g, (pair) => String.fromCharCode(parseInt(pair, 16)));
+// an encoded stretch can start part-way into a longer stretch of the same letters, so each is read from every start
+const stretches = (b, letters, starts, undo) => (b.match(letters) || []).flatMap((run) => starts.map((o) => undo(run.slice(o))));
+
+function views(text) {
+  const b = bytes(text);
+  return {
+    plain: [b],
+    json: [unjson(b)],
+    url: [unurl(b)],
+    base64: stretches(b, /[A-Za-z0-9+/_-]+/g, [0, 1, 2, 3], (run) => unbase64(run.replace(/-/g, '+').replace(/_/g, '/'))),
+    hex: stretches(b, /[0-9a-fA-F]+/g, [0, 1], unhex),
+  };
+}
+
+const windows = (b, into) => { for (let i = MIN_RUN; i <= b.length; i++) into.add(b.slice(i - MIN_RUN, i)); };
+
+function registry(parts) {
+  const all = [...new Set(list(get(parts, 'tokens')).filter((t) => typeof t === 'string'))].map((t) => ({ token: t, bytes: bytes(t) }));
+  const tokens = all.filter((t) => t.bytes.length >= MIN_RUN), refused = all.filter((t) => t.bytes.length < MIN_RUN).map((t) => t.token);
+  const priv = new Set(), pub = new Set();
+  for (const text of list(get(parts, 'private'))) {
+    let pieces = [bytes(text)];                                 // a token is counted as a token, not again as a run
+    for (const t of tokens) pieces = pieces.flatMap((p) => p.split(t.bytes));
+    for (const p of pieces) windows(p, priv);
+  }
+  for (const text of list(get(parts, 'public'))) windows(bytes(text), pub);
+  for (const w of pub) priv.delete(w);
+  return { tokens, refused, windows: priv };
+}
+
+function scan(sinks, reg) {
+  const hits = [], wins = get(reg, 'windows') instanceof Set ? reg.windows : new Set();
+  const tokens = list(get(reg, 'tokens')).map((t) => ({ token: str(get(t, 'token')), bytes: str(get(t, 'bytes')) })).filter((t) => t.bytes.length >= MIN_RUN);
+  for (const sink of SINKS) list(get(sinks, sink)).forEach((item, at) => {
+    const v = views(item), seen = new Set();                    // one leak shows in several views: it is counted once
+    for (const form of FORMS) for (const piece of v[form]) {
+      for (const t of tokens) {
+        if (!piece.includes(t.bytes) || seen.has(`t${t.token}`)) continue;
+        seen.add(`t${t.token}`); hits.push({ sink, at, kind: 'token', form, what: t.token });
+      }
+      let from = -1;                                            // where the run now open began; -1 when none is open
+      for (let i = MIN_RUN; i <= piece.length + 1; i++) {       // one step past the end, to close a run that reaches it
+        const inside = i <= piece.length && wins.has(piece.slice(i - MIN_RUN, i));
+        if (inside && from < 0) from = i - MIN_RUN;
+        if (inside || from < 0) continue;
+        const run = piece.slice(from, i - 1);
+        from = -1;
+        if (seen.has(`r${run}`)) continue;
+        seen.add(`r${run}`); hits.push({ sink, at, kind: 'run', form, length: run.length });
+      }
+    }
+  });
+  const found = new Set(hits.filter((h) => h.kind === 'token').map((h) => h.what));
+  return { clean: hits.length === 0, hits, tokens: found.size, runs: hits.filter((h) => h.kind === 'run').length };
+}
+return { SINKS, FORMS, MIN_RUN, bytes, views, registry, scan };
+})();
+
 // app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
 // Every number it writes is worked out here from data/run.json by src/claims.mjs. With no run, it says "sealing now".
 const $ = (id) => document.getElementById(id);
@@ -649,16 +877,69 @@ function rejudge() {
   const again = CLAIMS.verdicts(S.run);
   $('rejudgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every test is still to be run.';
 }
+// The door, tried here: the same valve (src/seam.mjs) carries out a small plan in this tab. The "outside AI" is a
+// stand-in that runs on this device and keeps a list of everything it was given. Nothing is sent anywhere.
+const PLAN = { sources: { question: 'public', text: 'private' }, steps: [{ name: 'ask outside', side: 'public', reads: ['question'], writes: ['hint'] }, { name: 'answer inside', side: 'private', reads: ['hint', 'text'], writes: ['answer'] }], leaves: ['hint'] };
+const LATE = { ...PLAN, steps: [...PLAN.steps, { name: 'check outside', side: 'public', reads: ['answer'], writes: ['second'] }], leaves: ['second'] };
+const QUESTION = 'What does a note like this usually hold?';
+async function door(kind) {
+  const given = [], text = $('privText').value;
+  let kept = null;
+  const parts = {
+    public: { question: QUESTION }, load: async () => text,
+    outside: { ai: async (q) => { given.push(String(q)); return 'A time, a place and a name.'; } },
+    steps: {
+      'ask outside': async ({ question }, tools) => { kept = tools.ai; return { hint: await tools.ai(question) }; },
+      'answer inside': async ({ hint, text: mine }) => ({ answer: kind === 'kept' ? await kept(mine) : `${hint} Yours has ${mine.split(/\s+/).filter(Boolean).length} words.` }),
+      'check outside': async ({ answer }, tools) => ({ second: await tools.ai(answer) }),
+    },
+  };
+  const sawIt = () => { const r = TRACE.scan({ network: given }, TRACE.registry({ private: [text] })); return `The stand-in outside AI was given ${given.length} thing${given.length === 1 ? '' : 's'}: the general question. The checker read it and found ${r.hits.length} piece${r.hits.length === 1 ? '' : 's'} of your text.`; };
+  try {
+    const out = await SEAM.run(kind === 'late' ? LATE : PLAN, parts);
+    $('doorOut').innerHTML = `<span class="pass">Let through.</span> Asked outside first. Then the door shut. Then your text was opened, on this device only. ${esc(sawIt())}<br>The answer, kept inside: “${esc(out.values.answer)}”`;
+  } catch (e) {
+    if (!(e instanceof SEAM.SeamError)) throw e;
+    $('doorOut').innerHTML = e.faults.length
+      ? `<span class="fail">Refused before it ran.</span> Not one step was run. The reasons, word for word from the code:<br>${e.faults.map((f) => esc(f.why)).join('<br>')}`
+      : `<span class="fail">Refused while it ran.</span> The inside step tried to send your text to the outside AI. The door was already shut, and the call was never made: “${esc(e.message)}”. ${esc(sawIt())}`;
+  }
+}
+// The checker, tried here: the same tracer (src/trace.mjs) reads what was "sent" for the private text, in five forms.
+const SHOWN = { plain: 'as it is', json: 'inside JSON', url: 'inside a web address', base64: 'hidden as base64', hex: 'hidden as hex' };
+const SENT = {
+  clean: () => 'The notes are ready. Nothing else to report.',
+  plain: (p) => `note: ${p}`,
+  base64: (p) => `data=${btoa(TRACE.bytes(p))}`,
+  hex: (p) => [...TRACE.bytes(p)].map((c) => c.charCodeAt(0).toString(16).padStart(2, '0')).join(''),
+  reworded: () => 'See the doctor when the clock says twelve, two weeks into the month.',
+};
+function checkSent() {
+  const r = TRACE.scan({ network: [$('sentText').value] }, TRACE.registry({ private: [$('privText').value] }));
+  $('checkOut').innerHTML = r.clean
+    ? 'Nothing found. The checker reads five forms of the same bytes. It cannot see a fact said in other words. That is why the door is a rule in the code, and the checker only stands behind it.'
+    : `<span class="fail">Caught.</span> ${r.hits.map((h) => `${h.length} private bytes in a row, ${SHOWN[h.form]}`).map(esc).join('; ')}. A real run with one hit is thrown away.`;
+}
+const send = (kind) => () => { $('sentText').value = SENT[kind]($('privText').value); checkSent(); };
 const ready = (async () => {
   const published = await getJSON('data/published.json');
   S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
   render();
   $('rejudge').addEventListener('click', rejudge);
+  $('doorRight').addEventListener('click', () => door('right'));
+  $('doorLate').addEventListener('click', () => door('late'));
+  $('doorKept').addEventListener('click', () => door('kept'));
+  $('sentClean').addEventListener('click', send('clean'));
+  $('sentPlain').addEventListener('click', send('plain'));
+  $('sentBase64').addEventListener('click', send('base64'));
+  $('sentHex').addEventListener('click', send('hex'));
+  $('sentReworded').addEventListener('click', send('reworded'));
+  $('checkSent').addEventListener('click', checkSent);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);
 })();
-window.__build = { ready, S, render, rejudge };
+window.__build = { ready, S, render, rejudge, door, checkSent, send };
 </script>
 </body>
 </html>

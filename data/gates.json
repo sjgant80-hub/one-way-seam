@@ -1,7 +1,7 @@
 {
  "witness": "v0.6",
- "total": 65,
- "killed": 65,
+ "total": 120,
+ "killed": 120,
  "clean": true,
  "files": {
   "src/claims.mjs": {
@@ -13,6 +13,18 @@
   "genome/cell.mjs": {
    "total": 3,
    "killed": 3,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/seam.mjs": {
+   "total": 33,
+   "killed": 33,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/trace.mjs": {
+   "total": 22,
+   "killed": 22,
    "ignored": 0,
    "clean": true
   }

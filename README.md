@@ -9,13 +9,21 @@ your own machine. A checker marks the data and looks for it at every way out.
 | --- | --- |
 | **sealing now** | nothing is measured yet: the five claims and their pass marks were written down first ([CLAIMS.md](CLAIMS.md)) |
 | **5** | claims, each ruled on by code from the recorded run: no outward leak, task hidden, quality held, one-way in code, boundary honest |
-| **62 / 62** | planted bugs caught in the code that rules on the claims ([the record](data/gates.json)) |
+| **120 / 120** | planted bugs caught in the gated code: the claims, the door, the checker and the genome cell ([the record](data/gates.json)) |
 
 ## Where it stands
 
 - **Written down:** the five claims and exactly how each is counted. A claim that fails will stay on the page, in red.
-- **Not built yet:** the seam itself (the order rule in code) and the tracer (the checker at every way out).
-- **Not wired yet:** a document search that answers from your own files, and a small AI trained on your files.
+- **Built (28 November 2026):** the door ([src/seam.mjs](src/seam.mjs)) and the checker
+  ([src/trace.mjs](src/trace.mjs)). Both run in your browser on the live page: try a job in the right order, one that
+  asks outside too late, and one that tries to send your text out.
+  - The door reads a plan before any of it runs, and refuses one that asks outside after private data came in, hands
+    anything private to the outside, or names anything private as leaving. It then carries the plan out in one fixed
+    order. What leaves is copied out at the freeze, before any private source has been opened.
+  - The checker looks for marked tokens, and for 12 private bytes in a row, at the network, the logs and outside
+    files, in five forms: as it is, inside JSON, inside a web address, as base64 and as hex.
+- **Not wired yet, and nothing measured:** a document search that answers from your own files, and a small AI
+  trained on your files. The five tests have not been run.
 - **Not claimed:** perfect secrecy. The walls it does not cross are named on the page and in CLAIMS.md: a machine
   already broken into, the person you choose to tell, and who talked to whom.
 

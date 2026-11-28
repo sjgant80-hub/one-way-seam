@@ -18,8 +18,8 @@
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · The One-Way Seam</p>
     <h1>Your data goes in. <em>Nothing</em> of it comes out.</h1>
-    <p class="sub">That is the claim. It is not proved yet. The five tests were written down first, and nothing has been run.</p>
-    <div class="cta"><a class="btn primary" href="#claims">See the five tests →</a><a class="btn ghost" href="#how">How it works</a></div>
+    <p class="sub">That is the claim. It is not proved yet. The door and its checker are built, and you can try both below. The five tests have not been run.</p>
+    <div class="cta"><a class="btn primary" href="#glass">Try the door →</a><a class="btn ghost" href="#claims">See the five tests</a></div>
   </div>
   <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
 </header>
@@ -30,8 +30,8 @@
     <h2 class="claim reveal">A one-way door for private data. <b>Checked, not promised.</b></h2>
     <div class="acts">
       <div class="act reveal"><div class="n">WHAT IT IS</div><p>A rule for AI tools that touch private data. The outside AI is asked first. Then the door shuts. Your data is used only on your own machine.</p></div>
-      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p>Nothing yet. The five tests and their pass marks are written down. The build and the run come next. A test that fails will stay here, in red.</p></div>
-      <div class="act reveal"><div class="n">START HERE</div><p>Read the five tests below. When the run lands, press “Judge it again” and your own browser will rule on each one.</p></div>
+      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p>Nothing yet. The door and its checker are built and tested. The five tests on real work have not been run. A test that fails will stay here, in red.</p></div>
+      <div class="act reveal"><div class="n">START HERE</div><p>Try the door and the checker below: they run on your device. Then read the five tests. When the run lands, your own browser will rule on each one.</p></div>
     </div>
   </div>
 </section>
@@ -70,20 +70,23 @@
 <section class="pad proof" id="glass">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
-    <p class="sub2 reveal">Your browser reads the recorded run and rules on every test with the same code we use.</p>
-    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <p class="sub2 reveal">Try the door and its checker here. The same code runs in your browser. Nothing you type leaves this page.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Try the door</h3><p class="hint">A small job in three steps: ask an outside AI a general question, shut the door, then use your private text. Here the outside AI is a stand-in that runs on this device.</p><label for="privText">Your private text</label><textarea id="privText" spellcheck="false">The meeting with Dr Okafor is at noon on the 14th.</textarea><div class="row" style="margin-top:14px"><button id="doorRight" class="btn primary" type="button">The right order</button><button id="doorLate" class="btn ghost" type="button">Ask outside too late</button><button id="doorKept" class="btn ghost" type="button">Try to send it out</button></div><p class="out" id="doorOut" aria-live="polite">Press a button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Try the checker</h3><p class="hint">The checker looks for your private text in what was sent out. Pick what gets sent, or type your own.</p><div class="row"><button id="sentClean" class="btn ghost" type="button">Nothing private</button><button id="sentPlain" class="btn ghost" type="button">Copied as it is</button><button id="sentBase64" class="btn ghost" type="button">Hidden as base64</button><button id="sentHex" class="btn ghost" type="button">Hidden as hex</button><button id="sentReworded" class="btn ghost" type="button">Said in other words</button></div><label for="sentText" style="margin-top:14px">What was sent out</label><textarea id="sentText" spellcheck="false">The notes are ready. Nothing else to report.</textarea><div class="row" style="margin-top:14px"><button id="checkSent" class="btn primary" type="button">Check what was sent</button></div><p class="out" id="checkOut" aria-live="polite">Press a button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><p class="hint">When the five tests have been run, your browser reads the record and rules on each one with the same code we use.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
     <details class="honest reveal"><summary>Who it guards against, and the walls it does not cross</summary><div class="in">
       <p><b>Who it guards against.</b> The outside AI or service, and anyone who can see what is sent to it.</p>
       <p><b>Wall 1: a broken machine.</b> If your own computer is already broken into, no one-way door helps.</p>
       <p><b>Wall 2: the person you tell.</b> Whoever you choose to show an answer to has seen it.</p>
       <p><b>Wall 3: who talked to whom.</b> This guards what is said. It does not hide that something was said, or when.</p>
-      <p><b>It is not perfect secrecy.</b> The checker sees your data as bytes, in the forms it lists. It cannot see a private fact said in other words. That is why step 3 is a hard rule in the code.</p></div></details>
+      <p><b>It is not perfect secrecy.</b> The checker sees your data as bytes, in five forms: as it is, inside JSON, inside a web address, as base64 and as hex. It cannot see a private fact said in other words, or bytes that were scrambled or packed first. That is why step 3 is a hard rule in the code.</p>
+      <p><b>The door guards what goes through it.</b> Code that reaches the network some other way is not stopped by the door. The checker, and your own firewall, stand there.</p></div></details>
     <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
       <p><b>Nothing is claimed early.</b> A test with no run behind it says “sealing now”. A failed test stays on this page, in red.</p>
       <p><b>A small AI inside can be worse than a big AI outside.</b> Test K3 measures that. If the answers get more than 5 points worse, that use is dropped.</p>
       <p><b>Where the idea is from.</b> “Can Foundation Models Help Us Achieve Perfect Secrecy?” by Simran Arora and Christopher Ré, 2022. They call it a simple baseline. Their results are theirs, and none is repeated here.</p></div></details>
     <details class="honest reveal"><summary>Where it will be wired, and for whom</summary><div class="in">
-      <p><b>Not wired yet.</b> First: a document search that answers from your own files, and a small AI trained on your files that a larger AI may question.</p>
+      <p><b>Built, not wired yet.</b> The door and the checker are a small library with its tests. First: a document search that answers from your own files, and a small AI trained on your files that a larger AI may question.</p>
       <p><b>For the boss and the money person.</b> One tested answer to “does our data leave?”, in place of a promise.</p>
       <p><b>For risk and audit.</b> A record of each run: what was sent out, and that no marked private data was in it.</p>
       <p><b>For the technology lead.</b> A small open library and a checker. They run on your own machines.</p>

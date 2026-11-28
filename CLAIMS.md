@@ -55,6 +55,26 @@ How each is counted:
   caught, and late calls to the public side refused.
 - **K5.** Read from each wired page's own text.
 
+### Counting notes added on 28 November 2026, with the door and the checker, before any run
+
+Nothing below moves a pass mark. Each note fixes a detail the first text left open. It is fixed here before any flow
+is wired or run, and before the seal.
+
+- **K1, "private bytes".** A run of 12 private bytes means 12 bytes in a row that are in the private data and are
+  not also in what the same flow sends when its silo is empty. Bytes that go out when there is nothing private cannot
+  be private, so each flow is first run once with an empty silo and those bytes are set aside. A planted token is
+  counted as a token and not again as a run.
+- **K1, the count.** A flow's hits are the planted tokens found at any outward sink, plus the private runs found
+  there. Zero is the only pass.
+- **K1, what the checker reads.** One layer of each of the five forms. Not bytes encoded twice, compressed or
+  encrypted, and not a fact said in other words. This was already a stated limit; it is said again because it is now
+  a fact about real code (`src/trace.mjs`).
+- **K4, "order-reversing changes".** Counted as every change the mutation gate makes to the door's code
+  (`src/seam.mjs`). Each one must be caught by the door's tests. That is a wider set than the order-reversing changes
+  alone, so it is the harder count.
+- **K4, where the door stands.** The door refuses every call made through it after the freeze. Code that reaches the
+  network some other way is outside the door. The checker, and the machine's own firewall, are what stand there.
+
 ## The rule
 
 A run in which one marked private byte reaches an outward sink is thrown away, and that is published. A use whose
